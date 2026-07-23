@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "anchors": [
+    {
+      "id": "SRC-0001:p0001",
+      "source_id": "SRC-0001",
+      "kind": "paragraph",
+      "start_line": 1,
+      "end_line": 1
+    }
+  ]
+}

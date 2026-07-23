@@ -1,25 +1,28 @@
 # Changelog
 
-## 1.0.0 — 2026-07-23
+## 2.0.0 — 2026-07-23
 
-First stable release of Research OS Foundation.
+Final frozen release of Research OS Foundation.
 
-### Added
+### Finalized
 
-- Permanent Research OS Constitution
-- Fixed maximum of exactly three repository types
-- English-only policy for general project material
-- Research OS Package Standard 1.0
-- Minimal dependency-free package validator
-- Minimal reference package
-- Public/private package distinction
+- Canonical package layout with `manifest.json`, `sources.json`, `relations.json`, `citations.json`, and `data/`.
+- Content-neutral package rules and validator behavior.
+- Validation of directories, ZIP archives, and RPK archives.
+- Cross-reference checks for sources, relations, and citation anchors.
+- Optional SHA-256 and byte-length integrity checks.
+- Synthetic minimal reference package.
+
+### Removed
+
+- Contribution workflow from the frozen Foundation.
+- Validator documentation nested inside `validator/`.
 
 ### Stability
 
-Foundation 1.0 establishes the permanent repository model:
+- Foundation release 2.0.0 freezes Package Standard format `1.0`.
+- No architectural or package-model changes are planned after this release.
 
-- `research-os`
-- `research-os-foundation`
-- `research-os-package-*`
+## 1.0.0 — 2026-07-23
 
-Research OS grows through knowledge, not through architecture.
+Initial stable Foundation release.

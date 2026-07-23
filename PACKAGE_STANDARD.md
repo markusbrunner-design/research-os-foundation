@@ -1,47 +1,27 @@
 # Research OS Package Standard
 
-Version 1.0
+**Format version:** 1.0  
+**Frozen by:** Research OS Foundation 2.0.0
 
-This document defines the complete minimum standard for a Research OS knowledge package.
+This document defines the complete package format implemented by Research OS 2.0.0.
 
-The standard is intentionally small.
-
-## 1. Package Layout
-
-A package must use this structure:
+## 1. Canonical Layout
 
 ```text
 package/
 ├── manifest.json
 ├── sources.json
+├── relations.json
+├── citations.json
 └── data/
     └── source-files...
 ```
 
-Optional package documentation may be included as `README.md`.
+Optional documentation files such as `README.md`, `LICENSE.md`, and `CHANGELOG.md` may be included.
 
-No other file is required.
+A package may be distributed as a directory, `.zip`, or `.rpk` archive. An archive may contain the package directly or inside one top-level directory.
 
-## 2. Repository Naming
-
-Public package repositories must use:
-
-```text
-research-os-package-<name>
-```
-
-Examples:
-
-```text
-research-os-package-christian-sources
-research-os-package-josephus
-```
-
-Private packages may use the same naming pattern locally.
-
-## 3. `manifest.json`
-
-The manifest describes the package.
+## 2. `manifest.json`
 
 Required fields:
 
@@ -54,145 +34,113 @@ Required fields:
   "version": "1.0.0",
   "visibility": "public",
   "default_language": "en",
-  "description": "A minimal valid Research OS package."
+  "description": "A synthetic minimal package."
 }
 ```
 
-### Field Rules
+Rules:
 
-- `format` must be `research-os-package`.
-- `format_version` must be `1.0`.
-- `id` must be a stable lowercase identifier using letters, numbers, dots, hyphens, or underscores.
-- `name` is the human-readable package name.
-- `version` must use semantic versioning: `MAJOR.MINOR.PATCH`.
-- `visibility` must be `public` or `private`.
-- `default_language` must use a short language code such as `en`, `de`, `la`, `el`, or `he`.
-- `description` must briefly explain the package.
+- `format` is exactly `research-os-package`.
+- `format_version` is exactly `1.0`.
+- `id` is stable and uses lowercase letters, numbers, dots, hyphens, or underscores.
+- `version` uses `MAJOR.MINOR.PATCH`.
+- `visibility` is `public` or `private`.
+- `default_language` is a short language identifier.
+- `description` is non-empty.
 
-Optional fields:
+Additional metadata is allowed. Implementations must ignore unknown fields they do not use.
 
-- `license`
-- `homepage`
-- `maintainers`
-- `created`
-- `updated`
+## 3. `sources.json`
 
-## 4. `sources.json`
-
-`sources.json` must contain a JSON array.
-
-Each source requires:
+`sources.json` is an array. Every source requires:
 
 ```json
 {
-  "id": "example-source",
-  "title": "Example Source",
+  "id": "SRC-0001",
+  "title": "Synthetic Example",
   "path": "data/example.txt",
   "language": "en"
 }
 ```
 
-Required source fields:
+Rules:
 
-- `id`
-- `title`
-- `path`
-- `language`
+- source IDs are unique within the package;
+- paths are unique, relative, remain inside the package, and refer to existing files;
+- text sources are UTF-8;
+- additional source metadata is allowed;
+- `sha256`, when present, is a lowercase SHA-256 digest and must match the referenced file;
+- `byte_length`, when present, must match the referenced file size.
 
-Optional source fields may include:
+## 4. `relations.json`
 
-- `author`
-- `work`
-- `date`
-- `edition`
-- `translator`
-- `publisher`
-- `place`
-- `year`
-- `license`
-- `source_url`
-- `citation`
-- `notes`
+`relations.json` is an array. It may be empty.
 
-### Source Rules
-
-- Each `id` must be unique inside the package.
-- Each `path` must be unique inside the package.
-- Each path must be relative.
-- Each path must remain inside the package directory.
-- Each referenced file must exist.
-- Text files must be valid UTF-8.
-- Source metadata must describe the source accurately.
-- Unknown information must be omitted or clearly marked as unknown; it must not be invented.
-
-## 5. Source Files
-
-Source files belong under `data/`.
-
-UTF-8 plain text is the preferred archival format.
-
-Source texts must preserve the original wording as closely as possible.
-
-Permitted technical corrections include:
-
-- clear OCR errors
-- broken line wrapping
-- incorrect word separation caused by scanning
-- obvious scan artifacts
-
-The following are not permitted unless explicitly documented as editorial content:
-
-- modernization
-- paraphrasing
-- silent rewriting
-- changing the author's meaning
-
-Page markers, chapter markers, or equivalent citation anchors should be preserved whenever available.
-
-## 6. Public and Private Packages
-
-Public and private packages use the same structure.
-
-A public package must declare:
+Each relation requires:
 
 ```json
-"visibility": "public"
+{
+  "id": "REL-0001",
+  "subject_id": "SRC-0001",
+  "predicate": "related_to",
+  "object": {
+    "source_id": "SRC-0002"
+  }
+}
 ```
 
-A private package must declare:
+Rules:
+
+- relation IDs are unique;
+- `subject_id` refers to a source ID in `sources.json`;
+- `predicate` is non-empty;
+- `object` may be a string, number, boolean, object, or array, but not `null`;
+- an `object.source_id`, when present, refers to a source ID in `sources.json`;
+- an optional `evidence.source_id`, when present, refers to a source ID in `sources.json`;
+- additional relation metadata is allowed.
+
+## 5. `citations.json`
+
+`citations.json` is an object containing an `anchors` array. The array may be empty.
+
+Minimal form:
 
 ```json
-"visibility": "private"
+{
+  "schema_version": "1.0",
+  "anchors": []
+}
 ```
 
-Private packages must not be included in public repositories or public releases.
+Each anchor requires:
 
-## 7. Versioning
-
-Package versions use semantic versioning.
-
-- `PATCH`: metadata corrections, OCR corrections, or other compatible fixes
-- `MINOR`: new sources or compatible metadata additions
-- `MAJOR`: incompatible package-format or content-organization changes
-
-The package format version is independent from the package content version.
-
-## 8. Validation
-
-Run:
-
-```bash
-python3 validator/validator.py path/to/package
+```json
+{
+  "id": "SRC-0001:p0001",
+  "source_id": "SRC-0001",
+  "kind": "paragraph",
+  "start_line": 1,
+  "end_line": 1
+}
 ```
 
-A package is valid when the validator returns exit code `0`.
+Rules:
 
-A package is invalid when the validator returns a non-zero exit code and lists the errors.
+- anchor IDs are unique;
+- `source_id` refers to a source in `sources.json`;
+- `kind` is non-empty;
+- line numbers are positive integers and `end_line` is not smaller than `start_line`;
+- `text_sha256`, when present, is a lowercase SHA-256 digest;
+- additional citation metadata is allowed.
 
-## 9. Simplicity Rule
+## 6. Compatibility
 
-Package-specific needs should be represented through optional metadata fields or ordinary files.
+Implementations must:
 
-They must not create new repository types, architectural layers, services, or mandatory subsystems.
+- reject missing canonical files;
+- reject malformed JSON and broken references;
+- ignore unknown optional fields;
+- preserve package content when importing;
+- apply no content-specific logic.
 
-When in doubt, keep the package simpler.
+The package format is frozen at `1.0`. Foundation release version `2.0.0` finalizes this standard without changing the format identifier used by existing packages.

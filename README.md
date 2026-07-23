@@ -1,55 +1,48 @@
 # Research OS Foundation
 
-Research OS Foundation defines the small, stable, public standard used by the Research OS ecosystem.
+**Release:** 2.0.0 — Final Platform Freeze  
+**Package format:** Research OS Package Standard 1.0
 
-Research OS has exactly three repository types:
+Research OS Foundation defines the small, stable, content-neutral package standard used by Research OS and Research OS Packages.
 
-1. `research-os` — the application
-2. `research-os-foundation` — the shared package standard, documentation, example, and validator
-3. `research-os-package-*` — independent knowledge packages
+The project consists permanently of exactly three parts:
 
-No fourth repository type is permitted.
+1. **Research OS** — the application
+2. **Research OS Foundation** — the package standard and validator
+3. **Research OS Packages** — independent knowledge packages
 
-## Purpose
+## Scope
 
-The Foundation exists to make knowledge packages easy to create, validate, exchange, and preserve.
-
-It contains only:
+The Foundation contains only:
 
 - the permanent core principles
 - the package standard
-- contribution guidance
-- one minimal example
-- one small validator
+- the package validator
+- one synthetic minimal example
+- release history and license
 
-The Foundation is not a framework, application, service, registry, or architecture experiment.
+It contains no application UI, no knowledge, no concrete people, works, religions, scientific domains, package names, or content-specific rules.
 
-## Create a Package
-
-1. Copy `examples/minimal-package`.
-2. Edit `manifest.json`.
-3. Edit `sources.json`.
-4. Add UTF-8 source files under `data/`.
-5. Run:
+## Validate a Package
 
 ```bash
-python3 validator/validator.py path/to/package
+python3 validator/validator.py examples/minimal-package
+```
+
+The validator also accepts `.zip` and `.rpk` archives:
+
+```bash
+python3 validator/validator.py path/to/package.rpk
 ```
 
 A valid package returns:
 
 ```text
-VALID: path/to/package
+VALID: <package>
 ```
 
-## Repositories
+## Stability
 
-- Application: `research-os`
-- Foundation: `research-os-foundation`
-- Knowledge packages: `research-os-package-*`
-
-## Guiding Rule
+Foundation 2.0.0 is the final frozen Foundation release. The package format remains `1.0` for compatibility with existing packages. Future Foundation changes are limited to corrections that do not alter the architecture or package model.
 
 > Research OS grows through knowledge, not through architecture.
-
-See [CORE_PRINCIPLES.md](CORE_PRINCIPLES.md) for the permanent project constitution.

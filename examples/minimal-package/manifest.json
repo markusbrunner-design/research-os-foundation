@@ -6,6 +6,5 @@
   "version": "1.0.0",
   "visibility": "public",
   "default_language": "en",
-  "description": "A minimal valid Research OS knowledge package.",
-  "license": "CC0-1.0"
+  "description": "A synthetic minimal valid Research OS package."
 }
