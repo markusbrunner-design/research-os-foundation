@@ -1,0 +1,11 @@
+{
+  "format": "research-os-package",
+  "format_version": "1.0",
+  "id": "example.minimal",
+  "name": "Minimal Example Package",
+  "version": "1.0.0",
+  "visibility": "public",
+  "default_language": "en",
+  "description": "A minimal valid Research OS knowledge package.",
+  "license": "CC0-1.0"
+}

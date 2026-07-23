@@ -1,0 +1,10 @@
+[
+  {
+    "id": "example-source",
+    "title": "Example Source",
+    "path": "data/example.txt",
+    "language": "en",
+    "author": "Example Author",
+    "citation": "Example Source, section 1."
+  }
+]

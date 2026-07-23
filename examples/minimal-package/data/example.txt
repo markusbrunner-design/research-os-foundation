@@ -1,0 +1,5 @@
+Example Source
+
+Section 1
+
+This is a minimal UTF-8 source file used to demonstrate the Research OS Package Standard.
