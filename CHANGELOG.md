@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+- Added non-normative/editorial Package Quality Specification (PQS). No package format changes. No importer changes.
+
+# Changelog
+
 ## 2.0.0 — 2026-07-23
 
 Final frozen release of Research OS Foundation.

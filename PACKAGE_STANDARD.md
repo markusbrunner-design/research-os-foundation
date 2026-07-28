@@ -144,3 +144,32 @@ Implementations must:
 - apply no content-specific logic.
 
 The package format is frozen at `1.0`. Foundation release version `2.0.0` finalizes this standard without changing the format identifier used by existing packages.
+
+
+## 7. Package Quality Specification (PQS)
+
+The following rules define the editorial quality standard for packages. They do **not** change the package format and require no importer changes.
+
+### PQS-1 Compatibility
+Packages must remain fully compatible with the canonical package format. No additional mandatory files or importer behaviour may be required.
+
+### PQS-2 Extension Principle
+Quality improvements belong inside package content. Foundation and the package format remain unchanged.
+
+### PQS-3 Reference Principle
+When equivalent primary content already exists in another package, packages should reference that content instead of duplicating it.
+
+### PQS-4 Source Attribution
+Editorial summaries should preserve traceability to their originating source(s). Comparisons are allowed, but author positions should remain distinguishable.
+
+### PQS-5 Knowledge Unit
+Each file under `data/` should represent one coherent semantic topic.
+
+### PQS-6 Relations
+Semantic links should be represented through `relations.json` rather than proprietary side files.
+
+### PQS-7 Stable Identifiers
+Published identifiers should remain stable across package updates.
+
+### PQS-8 Gold Certification
+A package may designate itself as a Gold Standard package only after satisfying both the canonical package format and these PQS editorial guidelines.

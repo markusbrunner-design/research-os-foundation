@@ -46,3 +46,7 @@ VALID: <package>
 Foundation 2.0.0 is the final frozen Foundation release. The package format remains `1.0` for compatibility with existing packages. Future Foundation changes are limited to corrections that do not alter the architecture or package model.
 
 > Research OS grows through knowledge, not through architecture.
+
+
+## Foundation 2.0.1
+This release documents the Package Quality Specification (PQS). The package format, validator expectations and importer behaviour remain unchanged.
