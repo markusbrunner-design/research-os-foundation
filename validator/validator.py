@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research OS Package Standard 1.0 validator (Foundation 2.0.0)."""
+"""Research OS Package Standard 1.0 validator (Foundation 2.0.2 compatible)."""
 from __future__ import annotations
 import hashlib, json, re, shutil, sys, tempfile, zipfile
 from pathlib import Path
@@ -33,8 +33,24 @@ def package_root(extracted:Path)->Path:
     if len(dirs)==1 and not files and (dirs[0]/'manifest.json').is_file(): return dirs[0]
     return extracted
 
+
+def validate_optional_data_json(root:Path, errors:list[str])->None:
+    """Validate optional JSON knowledge files below data/ without changing legacy packages."""
+    data=root/'data'
+    if not data.is_dir():
+        return
+    for path in data.rglob('*.json'):
+        try:
+            json.loads(path.read_text(encoding='utf-8'))
+        except UnicodeDecodeError:
+            errors.append(f"{path.relative_to(root)}: file is not valid UTF-8")
+        except json.JSONDecodeError as exc:
+            errors.append(f"{path.relative_to(root)}: invalid JSON at line {exc.lineno}")
+
+
 def validate_dir(root:Path)->list[str]:
     errors=[]
+    validate_optional_data_json(root, errors)
     if not root.exists(): return [f"Package does not exist: {root}"]
     if not root.is_dir(): return [f"Package path is not a directory: {root}"]
     names=['manifest.json','sources.json','relations.json','citations.json']
